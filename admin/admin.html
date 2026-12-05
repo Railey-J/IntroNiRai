@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>We So Fly · Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="login">
+  <div class="login-box">
+    <h1>We So Fly</h1>
+    <p>Admin Panel</p>
+    <input type="password" id="pw" placeholder="Password" autocomplete="current-password">
+    <button id="loginBtn" class="btn">Log In</button>
+    <div id="loginErr" class="err"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand">WE SO FLY <span>/ Admin</span></div>
+    <div class="top-actions">
+      <a class="btn ghost" href="shop.html">View Shop</a>
+      <button class="btn ghost" id="exportBtn">Export CSV</button>
+      <button class="btn ghost" id="testBtn">+ Test Order</button>
+      <button class="btn" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats">
+      <div class="stat"><span>Total Orders</span><b id="sOrders">0</b></div>
+      <div class="stat"><span>Revenue</span><b id="sRevenue">₱0.00</b></div>
+      <div class="stat"><span>To Fulfill</span><b id="sPending">0</b></div>
+      <div class="stat"><span>Items Sold</span><b id="sItems">0</b></div>
+    </section>
+
+    <section>
+      <div class="bar">
+        <h2>Orders</h2>
+        <div class="filters">
+          <input type="text" id="search" placeholder="Search order ID, name, phone...">
+          <select id="statusFilter"></select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead>
+          <tbody id="orderRows"></tbody>
+        </table>
+        <div id="noOrders" class="empty">No orders yet.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="bar"><h2>Sold Products</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>Units Sold</th><th>Revenue</th></tr></thead>
+          <tbody id="soldRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ORDER DETAIL -->
+<div class="modal" id="modal">
+  <div class="modal-box" id="modalBody"></div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
