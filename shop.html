@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>We So Fly · Streetwear</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <!-- Link to your CSS file -->
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo-container">
+    <!-- Replace the src below with your actual logo file name (e.g., logo.jpg) -->
+    <img src="WSF.jpeg" alt="We So Fly Logo" class="logo-img" onerror="this.style.display='none'">
+    <div class="logo-text">We So Fly</div>
+  </div>
+  <nav class="nav-links">
+    <a href="file:///C:/Users/User/Desktop/wsf.2/shop.html">Shop</a>
+    <a href="file:///C:/Users/User/Desktop/wsf.2/index.html">Lookbook</a>
+    <a href="#">About</a>
+  </nav>
+  <button class="bag-btn" id="openCartBtn">
+    Bag (<span id="headerBagCount">0</span>)
+  </button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Everyday Flyin'</h1>
+  <p>Cozy. Fly. Not. Premium streetwear for the bold.</p>
+  <button class="btn-hero" id="scrollToShopBtn">Shop Collection</button>
+</section>
+
+<!-- SHOP CONTROLS -->
+<div id="shop">
+  <div class="shop-controls">
+    <input type="text" class="search-input" placeholder="Search clothing...">
+    <select class="sort-select">
+      <option>Newest Drops</option>
+      <option>Price: Low to High</option>
+      <option>Price: High to Low</option>
+    </select>
+  </div>
+  <div class="categories">
+    <button class="cat-pill active">All</button>
+    <button class="cat-pill">Tops</button>
+    <button class="cat-pill">Bottoms</button>
+    <button class="cat-pill">Outerwear</button>
+    <button class="cat-pill">Accessories</button>
+  </div>
+</div>
+
+<!-- PRODUCT GRID -->
+<main class="product-grid" id="productGrid">
+  <!-- Products injected via JS -->
+</main>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <h2>Your Bag</h2>
+    <button class="close-cart" id="closeCartBtn"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items-list" id="cartItemsList">
+    <div class="empty-cart-msg">Your bag is empty.</div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span id="cartTotalAmount">$0.00</span>
+    </div>
+    <button class="btn-checkout" id="checkoutBtn" disabled>Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+    <h3>Secure Checkout</h3>
+    <div class="payment-options">
+      <div class="payment-option">
+        <input type="radio" name="payment" id="card" value="card" checked>
+        <label for="card"><i class="fas fa-credit-card" style="margin-right: 0.5rem;"></i> Credit / Debit Card</label>
+      </div>
+      <div class="payment-option">
+        <input type="radio" name="payment" id="paypal" value="paypal">
+        <label for="paypal"><i class="fab fa-paypal" style="margin-right: 0.5rem;"></i> PayPal</label>
+      </div>
+      <div class="payment-option">
+        <input type="radio" name="payment" id="applepay" value="applepay">
+        <label for="applepay"><i class="fab fa-apple" style="margin-right: 0.5rem;"></i> Apple Pay</label>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="cancelModalBtn">Cancel</button>
+      <button class="btn-pay" id="confirmPaymentBtn">Pay Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Item added to bag</div>
+
+<!-- Link to your JS file -->
+<script src="script.js"></script>
+</body>
+</html>

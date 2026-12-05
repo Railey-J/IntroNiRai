@@ -1,0 +1,235 @@
+/* --- General Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0b0b0b;
+    font-family: 'Montserrat', sans-serif;
+    color: #ffffff; /* Default text color to white for the dark theme */
+}
+
+/* --- Header Container (Unchanged) --- */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 50px;
+    background-color: #0b0b0b;
+    width: 100%;
+    border-bottom: 1px solid #222; /* Subtle line to separate header */
+}
+
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-icon img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    filter: invert(1); 
+}
+
+.brand-name {
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.main-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: opacity 0.3s ease;
+}
+
+.main-nav a:hover {
+    opacity: 0.7;
+}
+
+.cart-btn {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 12px 24px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+}
+
+.cart-btn:hover {
+    background-color: #cccccc;
+}
+
+
+/* =========================================
+   NEW: FEATURED ITEM SECTION STYLES
+   ========================================= */
+
+.featured-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 80px 50px;
+    max-width: 1200px;
+    margin: 0 auto; /* Centers the section on the page */
+}
+
+/* Left Side: Image */
+.featured-image-container {
+    flex: 1; /* Takes up 50% of the space */
+    position: relative;
+    max-width: 500px;
+}
+
+.featured-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    /* Grayscale filter to match the moody aesthetic, remove if you want full color */
+    filter: grayscale(20%) contrast(110%); 
+}
+
+/* The "FEATURED" tag over the image */
+.featured-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: #ffffff;
+    color: #000000;
+    padding: 6px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Right Side: Text Details */
+.featured-details {
+    flex: 1; /* Takes up 50% of the space */
+    max-width: 450px;
+}
+
+.product-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 42px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    line-height: 1.1;
+}
+
+.product-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #cccccc;
+    margin-bottom: 20px;
+}
+
+.product-description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #999999;
+    margin-bottom: 30px;
+}
+
+/* Size Selector */
+.size-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.size-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-right: 10px;
+}
+
+.size-btn {
+    background: transparent;
+    border: 1px solid #444;
+    color: #ffffff;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.size-btn:hover, .size-btn:focus {
+    border-color: #ffffff;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* Add to Cart Button */
+.add-to-cart-btn {
+    width: 100%;
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #cccccc;
+}
+
+/* --- Responsive Design (Mobile) --- */
+@media (max-width: 900px) {
+    .featured-item {
+        flex-direction: column; /* Stack image and text on smaller screens */
+        padding: 40px 20px;
+        gap: 40px;
+    }
+
+    .featured-details {
+        text-align: center;
+    }
+
+    .size-selector {
+        justify-content: center;
+    }
+
+    .site-header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .main-nav ul {
+        gap: 20px;
+    }
+}
