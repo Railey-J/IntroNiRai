@@ -79,7 +79,7 @@
   <div class="cart-footer">
     <div class="cart-total-row">
       <span>Total</span>
-      <span id="cartTotalAmount">$0.00</span>
+      <span id="cartTotalAmount">₱0.00</span>
     </div>
     <button class="btn-checkout" id="checkoutBtn" disabled>Proceed to Checkout</button>
   </div>
@@ -88,25 +88,38 @@
 <!-- CHECKOUT MODAL -->
 <div class="modal-overlay" id="checkoutModal">
   <div class="modal-box">
+    <div id="stepDetails">
     <h3>Secure Checkout</h3>
+    <div class="checkout-fields">
+      <input type="text" id="custName" placeholder="Full name">
+      <input type="tel" id="custPhone" placeholder="Mobile number">
+      <textarea id="custAddress" rows="2" placeholder="Complete delivery address"></textarea>
+    </div>
     <div class="payment-options">
       <div class="payment-option">
-        <input type="radio" name="payment" id="card" value="card" checked>
+        <input type="radio" name="payment" id="gcash" value="gcash" checked>
+        <label for="gcash">GCash</label>
+      </div>
+      <div class="payment-option">
+        <input type="radio" name="payment" id="maya" value="maya">
+        <label for="maya">Maya</label>
+      </div>
+      <div class="payment-option">
+        <input type="radio" name="payment" id="card" value="card">
         <label for="card"><i class="fas fa-credit-card" style="margin-right: 0.5rem;"></i> Credit / Debit Card</label>
       </div>
       <div class="payment-option">
-        <input type="radio" name="payment" id="paypal" value="paypal">
-        <label for="paypal"><i class="fab fa-paypal" style="margin-right: 0.5rem;"></i> PayPal</label>
-      </div>
-      <div class="payment-option">
-        <input type="radio" name="payment" id="applepay" value="applepay">
-        <label for="applepay"><i class="fab fa-apple" style="margin-right: 0.5rem;"></i> Apple Pay</label>
+        <input type="radio" name="payment" id="cod" value="cod">
+        <label for="cod">Cash on Delivery</label>
       </div>
     </div>
     <div class="modal-actions">
       <button class="btn-cancel" id="cancelModalBtn">Cancel</button>
       <button class="btn-pay" id="confirmPaymentBtn">Pay Now</button>
     </div>
+    </div>
+    <div id="stepPay" hidden></div>
+    <div id="stepReceipt" hidden></div>
   </div>
 </div>
 
@@ -114,6 +127,7 @@
 <div class="toast" id="toast">Item added to bag</div>
 
 <!-- Link to your JS file -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
